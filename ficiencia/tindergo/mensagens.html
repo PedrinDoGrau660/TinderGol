@@ -1,0 +1,163 @@
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/f9e19193d6.js" crossorigin="anonymous"></script>
+  <title>Mensagens</title>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      display: flex;
+      height: 100vh;
+      background: #f5f7fa;
+    }
+
+    .contatos {
+      width: 30%;
+      background: #fff;
+      border-right: 1px solid #ddd;
+      overflow-y: hidden;
+    }
+
+    .contato {
+      padding: 15px;
+      cursor: pointer;
+      border-bottom: 1px solid #eee;
+      display: flex;
+    }
+
+    .contato:hover {
+      background-color: #f0f0f0;
+    }
+
+    .chat {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mensagens {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background: #e9ebee;
+    }
+
+    .mensagem {
+      margin-bottom: 10px;
+      max-width: 60%;
+      padding: 10px;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .mensagem.eu {
+      align-self: flex-end;
+      background: #d1ffd6;
+    }
+
+    .input-area {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid #ccc;
+      background: #fff;
+    }
+
+    .input-area input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      outline: none;
+    }
+
+    .input-area button {
+      margin-left: 10px;
+      padding: 10px 20px;
+      background-color: #4caf50;
+      border: none;
+      color: #fff;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="contatos">
+
+    <div class="contato" onclick="abrirConversa('Alice')">
+      <img src="img/girl.jpeg" alt="Alice" class="profile-icon" />
+      Alice
+    </div>
+
+
+    <div class="contato" onclick="abrirConversa('Bruno')"><img src="e06aaa77-49ce-40de-813a-5554482f4453.png"
+        class="profile-icon">Bruno</div>
+
+    <div class="contato" onclick="abrirConversa('Carla')"><img src="e06aaa77-49ce-40de-813a-5554482f4453.png"
+        class="profile-icon">Carla</div>
+        <div class="contato" onclick="abrirConversa('Carla')"><img src="e06aaa77-49ce-40de-813a-5554482f4453.png"
+        class="profile-icon">Pedro</div>
+        <div class="contato" onclick="abrirConversa('Carla')"><img src="e06aaa77-49ce-40de-813a-5554482f4453.png"
+        class="profile-icon">Arthur</div>
+        <div class="contato" onclick="abrirConversa('Carla')"><img src="e06aaa77-49ce-40de-813a-5554482f4453.png"
+        class="profile-icon">Leo</div>
+        <div class="contato" onclick="abrirConversa('Carla')"><img src="e06aaa77-49ce-40de-813a-5554482f4453.png"
+        class="profile-icon">Nogaroto</div>
+        <div class="contato" onclick="abrirConversa('Carla')"><img src="e06aaa77-49ce-40de-813a-5554482f4453.png"
+        class="profile-icon">Amanda</div>
+        <div class="contato" onclick="abrirConversa('Carla')"><img src="e06aaa77-49ce-40de-813a-5554482f4453.png"
+        class="profile-icon">Pedrin</div>
+          <div class="contato" onclick="abrirConversa('Carla')"><img src="e06aaa77-49ce-40de-813a-5554482f4453.png"
+        class="profile-icon">Pedrin</div>
+          <div class="contato" onclick="abrirConversa('Carla')"><img src="e06aaa77-49ce-40de-813a-5554482f4453.png"
+        class="profile-icon">Roberta</div> 
+    <nav class="nova">
+      <a href="index.html"><i class="fas fa-fire"></i></a>
+      <a href="mensagens.html"><i class="fas fa-comments"></i></a>
+      <a href="perfil.html"><i class="fas fa-user"></i></a>
+    </nav>
+  </div>
+
+  <div class="chat">
+    <div class="mensagens" id="mensagens">
+
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="inputMensagem" placeholder="Digite sua mensagem..." />
+      <button onclick="enviarMensagem()">Enviar</button>
+    </div>
+  </div>
+
+
+  <script>
+    function abrirConversa(nome) {
+      document.getElementById('mensagens').innerHTML = `
+          <div class="mensagem">Conversa com <strong>${nome}</strong> iniciada.</div>
+        `;
+    }
+
+    function enviarMensagem() {
+      const input = document.getElementById('inputMensagem');
+      const texto = input.value.trim();
+      if (texto) {
+        const mensagens = document.getElementById('mensagens');
+        const msg = document.createElement('div');
+        msg.className = 'mensagem eu';
+        msg.innerText = texto;
+        mensagens.appendChild(msg);
+        input.value = '';
+        mensagens.scrollTop = mensagens.scrollHeight;
+      }
+    }
+
+  </script>
+</body>
+
+</html>
